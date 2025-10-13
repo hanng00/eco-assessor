@@ -1,0 +1,32 @@
+{
+  "name": "pickler",
+  "version": "1.0.0",
+  "description": "Pickler",
+  "main": "index.js",
+  "type": "module",
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@ai-sdk/amazon-bedrock": "^3.0.35",
+    "@aws-lambda-powertools/batch": "^2.11.0",
+    "@aws-lambda-powertools/parameters": "^2.12.0",
+    "@aws-sdk/client-dynamodb": "^3.693.0",
+    "@aws-sdk/client-eventbridge": "^3.687.0",
+    "@aws-sdk/client-lambda": "^3.723.0",
+    "@aws-sdk/client-secrets-manager": "^3.723.0",
+    "@aws-sdk/client-sqs": "^3.808.0",
+    "@aws-sdk/lib-dynamodb": "^3.693.0",
+    "ai": "^5.0.68",
+    "axios": "^1.12.2",
+    "zod": "3"
+  },
+  "scripts": {
+    "test:ts": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.101",
+    "@types/node": "^24.7.2",
+    "openapi-typescript": "^7.9.1",
+    "typescript": "^5.9.3"
+  }
+}

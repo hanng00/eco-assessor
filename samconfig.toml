@@ -1,0 +1,17 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "pickler-connector-2"
+resolve_s3 = true
+s3_prefix = "pickler-connector-2"
+region = "eu-west-1"
+capabilities = ["CAPABILITY_IAM", "CAPABILITY_AUTO_EXPAND"]
+image_repositories = []
+
+[default.sync.parameters]
+stack_name = "pickler-connector-2"
+resolve_s3 = true
+s3_prefix = "pickler-connector-2"
+region = "eu-west-1"
+capabilities = ["CAPABILITY_IAM", "CAPABILITY_AUTO_EXPAND"]
+image_repositories = []
