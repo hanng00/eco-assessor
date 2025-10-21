@@ -1,15 +1,15 @@
 import {
-  BatchProcessor,
-  EventType,
-  processPartialResponse,
+    BatchProcessor,
+    EventType,
+    processPartialResponse,
 } from "@aws-lambda-powertools/batch";
 import { AttributeValue } from "@aws-sdk/client-dynamodb";
 import {
-  EventBridgeClient
+    EventBridgeClient
 } from "@aws-sdk/client-eventbridge";
 import { unmarshall } from "@aws-sdk/util-dynamodb";
 import { DynamoDBRecord, DynamoDBStreamHandler } from "aws-lambda";
-import { EcoScore } from "./types/eco-score";
+import { ProductEcoAssessment } from "./core/domain/ProductEcoAssessment";
 
 const eventBridge = new EventBridgeClient({});
 const processor = new BatchProcessor(EventType.DynamoDBStreams);
@@ -17,7 +17,7 @@ const processor = new BatchProcessor(EventType.DynamoDBStreams);
 interface DynamoDBItem {
   PK: string; // ECOSCORE#<productSku>#<variantSku>
   SK: string; // VERSION#<timestamp> or LATEST
-  ecoScore: EcoScore;
+  assessment: ProductEcoAssessment;
   createdAt: string;
   version: number;
 }

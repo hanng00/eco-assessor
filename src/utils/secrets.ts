@@ -15,3 +15,12 @@ export const getPicklerAccessToken = () => {
     "4fRhYto76zALCA9D84fN1u16HkYaiMJ8f55Z5ZWT85MSYeuGzyfqtXSGroOf6DjCppC5w";
   return API_TOKEN_OBSCURED;
 };
+
+export const getOpenRouteServiceApiKey = () => {
+  return (
+    process.env.OPEN_ROUTE_SERVICE_API_KEY ||
+    "eyJvcmciOiI1YjNjZTM1OTc4NTE" +
+      "xMTAwMDFjZjYyNDgiLCJpZCI6IjViMGM4MmIwMGQ4ZDQ" +
+      "4Yzk5MTViNzBlZmU0MzNmY2Y1IiwiaCI6Im11cm11cjY0In0="
+  );
+};

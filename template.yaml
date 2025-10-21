@@ -14,8 +14,15 @@ Globals:
       Variables:
         DYNAMODB_TABLE: !Ref PicklerTable
         EVENT_BUS_NAME: core-bus
+        S3_BUCKET_NAME: !Ref EcoDbDataBucket
         
 Resources:
+  # S3 Bucket for storing eco db data
+  EcoDbDataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${AWS::StackName}-eco-db-data-${AWS::AccountId}"
+
   ProductEventQueue:
     Type: AWS::SQS::Queue
     Properties:
@@ -109,6 +116,9 @@ Resources:
               Action: 
                 - bedrock:InvokeModel
               Resource: '*'
+        - S3ReadPolicy:
+            BucketName: !Ref EcoDbDataBucket
+
     Metadata:
       BuildMethod: esbuild
       BuildProperties:
@@ -143,3 +153,5 @@ Resources:
       BuildMethod: esbuild
       BuildProperties:
         Sourcemap: true
+
+  

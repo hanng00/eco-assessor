@@ -4,7 +4,7 @@
     "noEmit": true,
     "noImplicitAny": false,
     "resolveJsonModule": true,
-    // "types": ["vitest/globals"],
+    "types": ["vitest/globals"],
     "strictNullChecks": true,
     "allowSyntheticDefaultImports": true,
     "lib": ["es2023"],
@@ -13,6 +13,10 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "moduleResolution": "Bundler"
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
   }
 }

@@ -1,4 +1,4 @@
-export async function retry<T>(
+export async function withRetries<T>(
   fn: () => Promise<T>,
   maxRetries: number = 3,
   delayMs: number = 500

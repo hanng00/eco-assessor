@@ -1,3 +1,5 @@
 .aws-sam
 .vscode
 node_modules
+.samp-out
+docs
